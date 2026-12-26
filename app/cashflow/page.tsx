@@ -10,7 +10,7 @@ import { CashflowCharts } from './CashflowCharts';
 type TxRow = Awaited<ReturnType<typeof getCashflow>>[number];
 
 const columns: Column<TxRow>[] = [
-  { key: 'dateTime', label: 'Datum', render: (r) => formatDate(r.dateTime), sortValue: (r) => r.dateTime.getTime() },
+  { key: 'dateTime', label: 'Datum', render: (r) => formatDate(r.dateTime), sortValue: (r) => new Date(r.dateTime).getTime() },
   { key: 'type', label: 'Typ', sortValue: (r) => r.type },
   {
     key: 'amountCzk',

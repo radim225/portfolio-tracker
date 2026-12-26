@@ -25,7 +25,7 @@ Trading 212 API ──► lib/t212 (client, pagination, 429 back-off)
    Next.js dashboard (Vercel)      MCP server (local, read-only)
 ```
 
-> Screenshot: _add a screenshot with demo or blurred values before publishing._
+![Portfolio Tracker Dashboard](docs/dashboard-demo.png)
 
 **Privacy:** the repository contains code only. Portfolio data lives in the database, credentials only in `.env` / GitHub Secrets / Vercel env (see `.env.example`).
 

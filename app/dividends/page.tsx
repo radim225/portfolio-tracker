@@ -11,7 +11,7 @@ type DivRow = Awaited<ReturnType<typeof getDividends>>['rows'][number];
 
 const columns: Column<DivRow>[] = [
   { key: 'ticker', label: 'Ticker', sortValue: (r) => r.ticker },
-  { key: 'paidOn', label: 'Datum výplaty', render: (r) => formatDate(r.paidOn), sortValue: (r) => r.paidOn.getTime() },
+  { key: 'paidOn', label: 'Datum výplaty', render: (r) => formatDate(r.paidOn), sortValue: (r) => new Date(r.paidOn).getTime() },
   { key: 'quantity', label: 'Počet akcií', render: (r) => r.quantity?.toFixed(4) ?? '—', sortValue: (r) => r.quantity ?? 0 },
   { key: 'grossAmountCzk', label: 'Hrubá výplata CZK', render: (r) => formatCzk(r.grossAmountCzk), sortValue: (r) => r.grossAmountCzk },
   { key: 'taxWithheldCzk', label: 'Srážková daň CZK', render: (r) => formatCzk(r.taxWithheldCzk), sortValue: (r) => r.taxWithheldCzk },

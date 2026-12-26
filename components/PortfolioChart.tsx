@@ -83,10 +83,10 @@ export function PortfolioChart({ data, deposits }: PortfolioChartProps) {
           </button>
         ))}
       </div>
-      <ResponsiveContainer width="100%" height={320}>
+      <ResponsiveContainer width="100%" height={248}>
         <LineChart data={filtered} margin={{ top: 4, right: 8, bottom: 0, left: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--border))" />
-          <XAxis dataKey="date" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="date" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={28} />
           <YAxis
             tickFormatter={(v) => `${Math.round(v / 1000)}k`}
             tick={{ fontSize: 11 }}
@@ -124,5 +124,5 @@ export function PortfolioChart({ data, deposits }: PortfolioChartProps) {
 }
 
 export function ChartSkeleton() {
-  return <div className="h-80 rounded-lg shimmer" />;
+  return <div className="h-72 rounded-lg shimmer" />;
 }

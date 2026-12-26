@@ -44,9 +44,7 @@ export const dailyPositionSnapshots = pgTable(
     marketValueCzk: numeric('market_value_czk', { precision: 18, scale: 4 }).notNull(),
     pplCzk: numeric('ppl_czk', { precision: 18, scale: 4 }).notNull(),
   },
-  (t) => ({
-    pk: primaryKey({ columns: [t.date, t.ticker] }),
-  }),
+  (t) => [primaryKey({ columns: [t.date, t.ticker] })],
 );
 
 export const portfolioSnapshots = pgTable('portfolio_snapshots', {

@@ -29,7 +29,7 @@ const columns: Column<PositionRow>[] = [
     label: 'P&L %',
     render: (r) => {
       const pos = r.pplPct >= 0;
-      return <span className={pos ? 'text-positive' : 'text-negative'}>{(r.pplPct >= 0 ? '+' : '') + r.pplPct.toFixed(2)} %</span>;
+      return <span className={pos ? 'text-positive' : 'text-negative'}>{(r.pplPct >= 0 ? '+' : '') + formatPct(r.pplPct)}</span>;
     },
     sortValue: (r) => r.pplPct,
   },

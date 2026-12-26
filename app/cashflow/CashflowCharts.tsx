@@ -31,13 +31,13 @@ export function CashflowCharts({ deposits, withdrawals }: { deposits: TxRow[]; w
   // Monthly bar data.
   const monthlyMap = new Map<string, { deposits: number; withdrawals: number }>();
   for (const d of deposits) {
-    const m = d.dateTime.toISOString().slice(0, 7);
+    const m = new Date(d.dateTime).toISOString().slice(0, 7);
     const e = monthlyMap.get(m) ?? { deposits: 0, withdrawals: 0 };
     e.deposits += d.amountCzk;
     monthlyMap.set(m, e);
   }
   for (const w of withdrawals) {
-    const m = w.dateTime.toISOString().slice(0, 7);
+    const m = new Date(w.dateTime).toISOString().slice(0, 7);
     const e = monthlyMap.get(m) ?? { deposits: 0, withdrawals: 0 };
     e.withdrawals += Math.abs(w.amountCzk);
     monthlyMap.set(m, e);
@@ -47,10 +47,12 @@ export function CashflowCharts({ deposits, withdrawals }: { deposits: TxRow[]; w
     .map(([month, v]) => ({ month, ...v }));
 
   // Cumulative invested line.
-  const all = [...deposits, ...withdrawals].sort((a, b) => a.dateTime.getTime() - b.dateTime.getTime());
+  const all = [...deposits, ...withdrawals].sort(
+    (a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
+  );
   let cum = 0;
   const cumData = all.map((t) => ({
-    date: t.dateTime.toISOString().slice(0, 10),
+    date: new Date(t.dateTime).toISOString().slice(0, 10),
     cumCzk: (cum += t.amountCzk),
   }));
 

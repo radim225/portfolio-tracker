@@ -8,16 +8,16 @@
     "start": "tsx server.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@neondatabase/serverless": "^0.10.0",
-    "dotenv": "^16.4.5",
-    "drizzle-orm": "^0.36.0",
-    "ws": "^8.18.0",
-    "zod": "^3.23.8"
+    "dotenv": "^16.6.1",
+    "drizzle-orm": "^0.45.4",
+    "ws": "^8.23.4",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/ws": "^8.5.12",
-    "tsx": "^4.19.1",
-    "typescript": "^5.6.2"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }
