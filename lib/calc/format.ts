@@ -6,8 +6,12 @@ const dateShort = new Intl.DateTimeFormat('cs-CZ', { year: 'numeric', month: 'sh
 export const formatCzk = (v: number) => czk.format(Math.round(v));
 export const formatPct = (v: number) => pct.format(v / 100);
 export const formatNum = (v: number) => num.format(v);
-export const formatDate = (v: string | Date) =>
-  dateShort.format(typeof v === 'string' ? new Date(v) : v);
+export const formatDate = (v: string | Date) => {
+  if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    return dateShort.format(new Date(`${v}T12:00:00`));
+  }
+  return dateShort.format(typeof v === 'string' ? new Date(v) : v);
+};
 
 export function formatPnl(v: number): { text: string; positive: boolean } {
   return { text: (v >= 0 ? '+' : '') + formatCzk(v), positive: v >= 0 };

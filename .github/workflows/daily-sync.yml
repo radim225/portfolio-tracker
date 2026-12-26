@@ -1,0 +1,25 @@
+name: Daily Portfolio Sync
+
+on:
+  schedule:
+    # 23:55 Europe/Prague — two entries cover CET/CEST. Upserts make a duplicate fire a no-op.
+    - cron: '55 22 * * *' # CET  (winter, UTC+1)
+    - cron: '55 21 * * *' # CEST (summer, UTC+2)
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync
+        env:
+          T212_API_KEY: ${{ secrets.T212_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          T212_ENV: live

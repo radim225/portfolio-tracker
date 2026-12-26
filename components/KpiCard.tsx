@@ -14,7 +14,7 @@ export function KpiCard({ label, value, sub, positive, negative }: KpiCardProps)
       : 'text-fg';
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-lg border border-border bg-card p-3.5">
       <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <p className={`text-xl font-bold tabular-nums ${valueClass}`}>{value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}

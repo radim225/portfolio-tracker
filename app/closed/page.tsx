@@ -12,8 +12,8 @@ type TradeRow = ClosedTrade & { dividendsDuringHoldCzk: number };
 
 const columns: Column<TradeRow>[] = [
   { key: 'ticker', label: 'Ticker', sortValue: (r) => r.ticker },
-  { key: 'openDate', label: 'Otevřeno', render: (r) => formatDate(r.openDate), sortValue: (r) => r.openDate.getTime() },
-  { key: 'closeDate', label: 'Zavřeno', render: (r) => formatDate(r.closeDate), sortValue: (r) => r.closeDate.getTime() },
+  { key: 'openDate', label: 'Otevřeno', render: (r) => formatDate(r.openDate), sortValue: (r) => new Date(r.openDate).getTime() },
+  { key: 'closeDate', label: 'Zavřeno', render: (r) => formatDate(r.closeDate), sortValue: (r) => new Date(r.closeDate).getTime() },
   { key: 'quantity', label: 'Počet', render: (r) => r.quantity.toFixed(4), sortValue: (r) => r.quantity },
   { key: 'avgBuyPrice', label: 'Nák. cena CZK', render: (r) => formatCzk(r.avgBuyPrice), sortValue: (r) => r.avgBuyPrice },
   { key: 'sellPrice', label: 'Prod. cena CZK', render: (r) => formatCzk(r.sellPrice), sortValue: (r) => r.sellPrice },
@@ -31,7 +31,7 @@ const columns: Column<TradeRow>[] = [
     label: 'P&L %',
     render: (r) => {
       const pos = r.pnlPct >= 0;
-      return <span className={pos ? 'text-positive' : 'text-negative'}>{(r.pnlPct >= 0 ? '+' : '') + r.pnlPct.toFixed(2)} %</span>;
+      return <span className={pos ? 'text-positive' : 'text-negative'}>{(r.pnlPct >= 0 ? '+' : '') + formatPct(r.pnlPct)}</span>;
     },
     sortValue: (r) => r.pnlPct,
   },

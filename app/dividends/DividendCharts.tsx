@@ -25,16 +25,16 @@ interface ByTicker { ticker: string; amountCzk: number }
 function buildMonthly(rows: DivRow[]) {
   const map = new Map<string, number>();
   for (const r of rows) {
-    const month = r.paidOn.toISOString().slice(0, 7);
+    const month = new Date(r.paidOn).toISOString().slice(0, 7);
     map.set(month, (map.get(month) ?? 0) + r.amountCzk);
   }
   return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, amountCzk]) => ({ month, amountCzk }));
 }
 
 function buildCumulative(rows: DivRow[]) {
-  const sorted = [...rows].sort((a, b) => a.paidOn.getTime() - b.paidOn.getTime());
+  const sorted = [...rows].sort((a, b) => new Date(a.paidOn).getTime() - new Date(b.paidOn).getTime());
   let cum = 0;
-  return sorted.map((r) => ({ date: r.paidOn.toISOString().slice(0, 10), cumCzk: (cum += r.amountCzk) }));
+  return sorted.map((r) => ({ date: new Date(r.paidOn).toISOString().slice(0, 10), cumCzk: (cum += r.amountCzk) }));
 }
 
 const tip = ({ active, payload, label }: TooltipProps<number, string>) =>
